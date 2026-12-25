@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4f7">
+  <title>Nuestro pequeño universo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="./js/content.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">♡ <span id="brand-name">Nuestro universo</span></a>
+    <nav><a id="nav-flowers" href="#flores">Flores</a><a id="nav-memories" href="#recuerdos">Recuerdos</a><a id="nav-letter" href="#carta">Cartas</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <p class="eyebrow" id="hero-eyebrow">UN LUGAR HECHO PARA NOSOTROS</p>
+      <h1 id="hero-title">Nuestro pequeño<br><em>universo</em></h1>
+      <p class="hero-copy" id="hero-subtitle">Un rincón para guardar flores, momentos y todo lo bonito que compartimos.</p>
+      <a class="primary-button" href="#flores"><span id="hero-button-text">Explorar nuestro universo</span> <span>↓</span></a>
+      <div class="hero-note"><span id="hero-note">hecho con cariño</span> <span>♡</span></div>
+      <div class="floating flower-one">✿</div><div class="floating flower-two">✽</div>
+    </section>
+
+    <section class="section flowers-section" id="flores">
+      <div class="section-heading reveal">
+        <p class="eyebrow" id="flowers-eyebrow">UN DETALLE QUE FLORECE</p>
+        <h2 id="flowers-title">Un jardín que <em>nunca termina</em></h2>
+        <p id="flowers-description">Puedes girar cada ramo y descubrir sus detalles.</p>
+      </div>
+      <div class="bouquet-layout">
+        <div class="viewer-card reveal">
+          <div id="flower-viewer" aria-label="Vista 3D del ramo"></div>
+          <div class="viewer-hint" id="viewer-hint">Arrastra para girar · Usa la rueda para acercar</div>
+        </div>
+        <aside class="bouquet-info reveal">
+          <span class="tiny-label" id="bouquet-label">RAMO DESTACADO</span>
+          <h3 id="bouquet-name">Ramo de lilis orientales</h3>
+          <p class="bouquet-status" id="bouquet-description" hidden></p>
+          <button class="bouquet-dedication-button" id="open-bouquet-dedication" type="button" hidden>Leer dedicatoria <span aria-hidden="true">♡</span></button>
+          <div class="bouquet-picker" id="bouquet-picker"></div>
+          <p class="small-note" id="flowers-note">Modelos 3D completos, con detalle y volumen para explorar desde todos los ángulos.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section memories-section" id="recuerdos">
+      <div class="section-heading reveal">
+        <p class="eyebrow" id="memories-eyebrow">PEQUEÑOS INSTANTES, GRANDES RECUERDOS</p>
+        <h2 id="memories-title">Nuestro álbum <em>de momentos</em></h2>
+        <p id="memories-description">Fotografías que merecen quedarse aquí.</p>
+      </div>
+      <div class="memory-shortcuts" id="memory-shortcuts">
+        <div class="album-grid" id="album-grid" aria-label="Álbumes de fotos"></div>
+      </div>
+      <div class="album-view" id="album-view" hidden>
+        <button class="album-back" id="albums-back" type="button">← Álbumes</button>
+        <h3 class="album-view-title" id="active-album-title"></h3>
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="carta">
+      <div class="section-heading reveal">
+        <p class="eyebrow" id="letters-eyebrow">UNAS PALABRAS PARA TI</p>
+        <h2 id="letters-title">Cartas</h2>
+      </div>
+      <div class="letter-grid" id="letter-grid" aria-label="Cartas"></div>
+    </section>
+  </main>
+
+  <footer><span id="footer-text">Hecho con cariño, para nosotros.</span><span>♡</span></footer>
+
+  <dialog id="photo-dialog" class="modal">
+    <button class="modal-close" data-close="photo-dialog" aria-label="Cerrar">×</button>
+    <img id="modal-photo" alt="">
+    <p id="modal-caption"></p>
+    <p class="photo-modal-date" id="modal-photo-date"></p>
+    <div class="photo-note" id="modal-photo-note" hidden></div>
+  </dialog>
+  <dialog id="letter-dialog" class="modal letter-modal">
+    <button class="modal-close" data-close="letter-dialog" aria-label="Cerrar">×</button>
+    <p class="eyebrow" id="letter-modal-eyebrow">CON TODO MI CARIÑO</p>
+    <h2 id="modal-letter-title"></h2>
+    <div id="modal-letter-body"></div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

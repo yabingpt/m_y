@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrar nuestro universo</title>
+<link rel="stylesheet" href="./css/style.css">
+<style>
+.admin-wrap{max-width:980px;margin:55px auto;padding:0 22px 80px}.admin-head{margin-bottom:30px}.admin-head h1{font:600 42px 'Playfair Display',serif;margin:0 0 8px}.admin-head p,.help{color:#927f87;line-height:1.6;font-size:13px}.admin-card{background:#fff;border:1px solid #f0dce3;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 24px #9c6b7a0b}.admin-card h2{font:600 25px 'Playfair Display',serif;margin:0 0 18px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;font-weight:700;color:#806d75}.field input,.field textarea,.field select{font:14px 'DM Sans';border:1px solid #ead5dd;border-radius:10px;padding:11px 12px;color:#51434a;background:#fff;width:100%}.field textarea{min-height:76px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item{padding:16px;border:1px solid #f0e2e7;border-radius:14px;margin:12px 0;background:#fffafb}.item-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.item-top strong{font:600 17px 'Playfair Display',serif}.btn{border:0;border-radius:30px;padding:11px 17px;background:#bd7e95;color:white;font:600 12px 'DM Sans';cursor:pointer}.btn.secondary{background:#f5e7ec;color:#906578}.btn.danger{background:#f8e7e9;color:#a34f64}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.theme-grid input[type=color]{height:48px;padding:5px;cursor:pointer}.theme-preview{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--soft-surface);margin-top:16px}.theme-preview-card{position:relative;padding:22px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}.theme-preview-label{font-size:9px;letter-spacing:2px;color:var(--secondary);font-weight:700}.theme-preview h3{font:600 22px 'Playfair Display',serif;margin:10px 0;color:var(--text)}.theme-preview p{font-size:12px;color:var(--muted);max-width:520px;line-height:1.6}.theme-preview button{border:0;border-radius:30px;background:var(--primary);color:var(--button-text);padding:10px 16px;font:600 11px 'DM Sans'}.theme-preview-heart{font-size:25px;color:var(--accent);margin-left:14px}.theme-grid .field{margin:8px 0}.thumb{width:80px;height:80px;object-fit:cover;border-radius:10px;background:#f7e9ee}.photo-row{display:flex;gap:14px;align-items:center}.status{padding:12px 15px;border-radius:10px;background:#f7edf1;color:#806d75;font-size:13px;line-height:1.5;margin-top:15px}.status.ok{background:#eaf5ed;color:#426b4d}.status.err{background:#fff0ef;color:#9a4e49}.back{display:inline-block;margin-bottom:20px;color:#ad6e86;font-size:13px}@media(max-width:650px){.grid2{grid-template-columns:1fr}.admin-head h1{font-size:34px}.admin-card{padding:18px}}
+#photosList input,#photosList textarea,#photosList select,#albumsList input,#albumsList textarea,#lettersList input,#lettersList textarea,#lettersList select{font:14px 'DM Sans';border:1px solid #ead5dd;border-radius:10px;padding:10px 12px;color:#51434a;background:#fff;width:100%}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html">♡ Nuestro universo</a><nav><a href="./index.html">Ver página</a></nav></header>
+<main class="admin-wrap">
+<a class="back" href="./index.html">← Volver al sitio</a>
+<div class="admin-head"><p class="eyebrow">EDICIÓN LOCAL</p><h1>Panel de administración</h1><p>Edita los textos, cambia la paleta general del sitio, agrega fotos y registra ramos desde aquí. Guarda los cambios directamente en la carpeta del proyecto si usas Chrome o Edge desde localhost.</p></div>
+<section class="admin-card">
+<h2>Textos principales</h2>
+<div class="field"><label>Nombre del sitio</label><input id="siteName"></div>
+<div class="grid2">
+<div class="field"><label>Enlace de navegación: flores</label><input id="navFlowers"></div>
+<div class="field"><label>Enlace de navegación: recuerdos</label><input id="navMemories"></div>
+<div class="field"><label>Enlace de navegación: cartas</label><input id="navLetter"></div>
+</div>
+<div class="field"><label>Frase pequeña de portada</label><input id="heroEyebrow"></div>
+<div class="field"><label>Título de portada (admite &lt;br&gt; y &lt;em&gt;)</label><input id="heroTitle"></div>
+<div class="field"><label>Descripción de portada</label><textarea id="heroSubtitle"></textarea></div>
+<div class="grid2">
+<div class="field"><label>Texto del botón de portada</label><input id="heroButtonText"></div>
+<div class="field"><label>Frase debajo del botón</label><input id="heroNote"></div>
+</div>
+<div class="field"><label>Frase pequeña de la sección de flores</label><input id="flowersEyebrow"></div>
+<div class="grid2">
+<div class="field"><label>Título de la sección de flores</label><input id="flowersTitle"></div>
+<div class="field"><label>Descripción de flores</label><input id="flowersDescription"></div>
+</div>
+<div class="grid2">
+<div class="field"><label>Instrucciones del visor 3D</label><input id="viewerHint"></div>
+<div class="field"><label>Etiqueta del ramo</label><input id="bouquetLabel"></div>
+</div>
+<div class="field"><label>Texto debajo de la información del ramo</label><input id="flowersNote"></div>
+<div class="field"><label>Frase pequeña de recuerdos</label><input id="memoriesEyebrow"></div>
+<div class="grid2">
+<div class="field"><label>Título del álbum</label><input id="memoriesTitle"></div>
+<div class="field"><label>Descripción del álbum</label><input id="memoriesDescription"></div>
+</div>
+<div class="field"><label>Frase pequeña de la sección Cartas</label><input id="lettersEyebrow"></div>
+<div class="field"><label>Título de la sección Cartas</label><input id="lettersTitle"></div>
+<div class="field"><label>Texto del pie de página</label><input id="footerText"></div>
+</section>
+<section class="admin-card" id="theme-editor">
+<h2>Colores generales del sitio</h2>
+<p class="help">Estos tonos se aplican a la portada, fondos, botones, títulos, textos, tarjetas, bordes y al visor 3D. Puedes cambiarlos y revisar una muestra de la paleta antes de guardar.</p>
+<div class="grid2 theme-grid">
+  <div class="field"><label for="themeBackground">Fondo principal de la página</label><input type="color" id="themeBackground"></div>
+  <div class="field"><label for="themeSurface">Fondo de tarjetas y secciones</label><input type="color" id="themeSurface"></div>
+  <div class="field"><label for="themeSoftSurface">Fondo secundario / secciones suaves</label><input type="color" id="themeSoftSurface"></div>
+  <div class="field"><label for="themePrimary">Color primario (botones y elementos activos)</label><input type="color" id="themePrimary"></div>
+  <div class="field"><label for="themePrimaryDark">Color primario oscuro (hover y enlaces)</label><input type="color" id="themePrimaryDark"></div>
+  <div class="field"><label for="themeSecondary">Color secundario (subtítulos y detalles)</label><input type="color" id="themeSecondary"></div>
+  <div class="field"><label for="themeAccent">Color de acento (decoraciones y flores)</label><input type="color" id="themeAccent"></div>
+  <div class="field"><label for="themeText">Color del texto principal</label><input type="color" id="themeText"></div>
+  <div class="field"><label for="themeMuted">Color del texto secundario</label><input type="color" id="themeMuted"></div>
+  <div class="field"><label for="themeBorder">Color de bordes y separadores</label><input type="color" id="themeBorder"></div>
+  <div class="field"><label for="themeViewerBackground">Fondo del visor 3D</label><input type="color" id="themeViewerBackground"></div>
+  <div class="field"><label for="themeButtonText">Color del texto de los botones</label><input type="color" id="themeButtonText"></div>
+</div>
+<div class="theme-preview" aria-live="polite">
+  <div class="theme-preview-card">
+    <span class="theme-preview-label">VISTA PREVIA</span>
+    <h3>Un rincón para nuestros recuerdos</h3>
+    <p>Este texto muestra cómo se verá el color secundario sobre el fondo y la tarjeta elegidos.</p>
+    <button type="button">Botón principal</button>
+    <span class="theme-preview-heart">♡</span>
+  </div>
+</div>
+<div class="actions"><button class="btn secondary" id="resetTheme" type="button">Restablecer paleta original</button></div>
+</section>
+<section class="admin-card">
+<h2>Fotografías y estampas</h2>
+<p class="help">Las fotos aparecen difuminadas dentro del álbum. Al abrirlas se ven nítidas y pueden mostrar una cartita. Los archivos se guardan en <code>assets/fotos</code>.</p>
+<div id="photosList"></div>
+<div class="item">
+<strong>Agregar fotografía</strong>
+<div class="field"><label>Archivo de imagen</label><input type="file" id="newPhotoFile" accept="image/*"></div>
+<div class="field"><label>Título opcional (se ve al abrir la foto)</label><input id="newPhotoCaption" placeholder="Nuestro primer viaje"></div>
+<div class="grid2">
+<div class="field"><label>Fecha o pequeño detalle</label><input id="newPhotoDate" placeholder="Diciembre 2026"></div>
+<div class="field"><label>Estampa (símbolo)</label><input id="newPhotoSticker" value="♡" maxlength="8"></div>
+</div>
+<div class="field"><label>Álbum</label><select id="newPhotoAlbum"></select></div>
+<div class="field"><label>Cartita opcional</label><textarea id="newPhotoNote" placeholder="Aparecerá al abrir la foto"></textarea></div>
+<button class="btn" id="addPhoto">Añadir fotografía</button>
+</div>
+<div class="item album-creator">
+<strong>Álbumes</strong>
+<p class="help">Crea álbumes y asigna fotografías desde su selector.</p>
+<div class="field"><label>Nombre del álbum</label><input id="newAlbumName" placeholder="Viajes juntos"></div>
+<button class="btn" id="addAlbum" type="button">Crear álbum</button>
+<div id="albumsList"></div>
+</div>
+</section>
+<section class="admin-card">
+<h2>Cartas</h2>
+<p class="help">Crea varias cartas. Cada una aparecerá en la sección Cartas con el botón de sobre y su título; puedes asignarla opcionalmente a un álbum.</p>
+<div id="lettersList"></div>
+<div class="item">
+<strong>Crear carta</strong>
+<div class="grid2">
+<div class="field"><label>Título</label><input id="newLetterTitle" placeholder="Para un día especial"></div>
+<div class="field"><label>Fecha o detalle (opcional)</label><input id="newLetterDate" placeholder="Con cariño"></div>
+</div>
+<div class="field"><label>Texto de la carta</label><textarea id="newLetterBody" placeholder="Escribe aquí tu carta"></textarea></div>
+<div class="field"><label>Álbum (opcional)</label><select id="newLetterAlbum"></select></div>
+<button class="btn" id="addLetter" type="button">Crear carta</button>
+</div>
+</section>
+<section class="admin-card">
+<h2>Ramos 3D</h2>
+<p class="help">Carga modelos 3D completos en formato GLB y escribe una pequeña dedicatoria para cada ramo. La dedicatoria se abre como carta al entrar en el ramo.</p>
+<div id="bouquetsList"></div>
+<div class="item">
+<strong>Agregar ramo</strong>
+<div class="field"><label>Nombre</label><input id="newBouquetName" placeholder="Otro ramo de lilis"></div>
+<div class="field"><label>Dedicatoria breve</label><textarea id="newBouquetDedication" placeholder="Escribe una pequeña carta para este ramo"></textarea></div>
+<div class="grid2">
+<div class="field"><label>Color de pétalos</label><input type="color" id="newPetal" value="#e9a8bc"></div>
+<div class="field"><label>Centro de flores</label><input type="color" id="newCenter" value="#f4d27c"></div>
+<div class="field"><label>Hojas y tallos</label><input type="color" id="newLeaf" value="#8ba98c"></div>
+<div class="field"><label>Envoltura</label><input type="color" id="newWrap" value="#f4dfe5"></div>
+<div class="field"><label>Listón</label><input type="color" id="newRibbon" value="#c77d98"></div>
+</div>
+<div class="field"><label>Modelo 3D GLB</label><input type="file" id="newModelFile" accept=".glb,model/gltf-binary"><small class="help">Selecciona un archivo .glb. Evita modelos muy pesados; optimízalos antes de subirlos a GitHub.</small></div>
+<button class="btn" id="addBouquet">Añadir ramo</button>
+</div>
+</section>
+<section class="admin-card">
+<h2>Guardar cambios</h2>
+<p class="help">Elige la carpeta principal <code>nuestro-universo</code> que utiliza esta misma página. Después de escribir los archivos, el panel comprobará que la página abierta esté leyendo ese <code>js/content.js</code> y encuentre los nuevos medios. GitHub Pages no permite modificar la publicación desde el navegador: después de guardar en tu computadora, sube la carpeta actualizada al repositorio para publicar los cambios.</p>
+<div class="actions"><button class="btn" id="saveFolder">Guardar en carpeta del proyecto</button><button class="btn secondary" id="downloadConfig">Descargar paquete completo (.zip)</button></div>
+<div class="status" id="status">Aún no se han guardado cambios.</div>
+</section>
+</main>
+<script src="./js/content.js"></script>
+<script src="./js/admin.js"></script>
+</body>
+</html>
